@@ -17,14 +17,14 @@ public class Principal {
     private static final int COMIDAS_POR_FILOSOFO = 3;
 
     public static void main(String[] args) throws InterruptedException {
-        // Un semáforo por palillo. Fair = true para evitar inanición.
+        //Fair = true para evitar inanición.
         Semaphore[] palillos = new Semaphore[NUM_FILOSOFOS];
         for (int i = 0; i < NUM_FILOSOFOS; i++) {
             palillos[i] = new Semaphore(1, true);
         }
 
         // Un hilo por filósofo. Filósofo i tiene a su izquierda el palillo i
-        // y a su derecha el palillo (i+1) % N.
+
         Thread[] hilos = new Thread[NUM_FILOSOFOS];
         for (int i = 0; i < NUM_FILOSOFOS; i++) {
             int izquierdo = i;

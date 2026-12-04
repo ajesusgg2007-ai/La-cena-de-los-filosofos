@@ -13,26 +13,19 @@ import java.util.concurrent.Semaphore;
  */
 public class Filosofo implements Runnable {
 
-    private final int numero;          // número visible del filósofo (1..N)
-    private final Semaphore primero;   // palillo con índice menor (se adquiere antes)
-    private final Semaphore segundo;   // palillo con índice mayor (se adquiere después)
+    private final int numero;          // número visible del filósofo
+    private final Semaphore primero;   // palillo con índice menor
+    private final Semaphore segundo;   // palillo con índice mayor
     private final int indicePrimero;
     private final int indiceSegundo;
     private final int comidas;         // cuántas veces come antes de terminar
     private final Random random = new Random();
 
-    /**
-     * @param numero   número del filósofo (para los mensajes)
-     * @param palillos array con un semáforo por palillo
-     * @param izquierdo índice del palillo a su izquierda
-     * @param derecho   índice del palillo a su derecha
-     * @param comidas   número de veces que va a comer
-     */
     public Filosofo(int numero, Semaphore[] palillos, int izquierdo, int derecho, int comidas) {
         this.numero = numero;
         this.comidas = comidas;
 
-        // Orden global: siempre el palillo de menor índice primero.
+        //  siempre el palillo de menor índice primero.
         this.indicePrimero = Math.min(izquierdo, derecho);
         this.indiceSegundo = Math.max(izquierdo, derecho);
         this.primero = palillos[indicePrimero];
@@ -54,7 +47,7 @@ public class Filosofo implements Runnable {
                 System.out.println("Filosofo " + numero + " esta comiendo");
                 dormir(100, 300);
 
-                // Liberar ambos palillos (el orden de liberación no importa).
+                // Liberar ambos palillos.
                 segundo.release();
                 primero.release();
 
